@@ -74,15 +74,17 @@ else if(A>B){r='acerta';dano=it=='aberto'?3:2;L.en-=dano}else if(B>A){r='apanha'
 const gesto=L.gesto;this.intencao(L);return{a,b,A,B,r,dano,it,gesto}},
 sorteLuta(e,f,r){const t=this.testa(e,'luck');if(r=='acerta')f.en+=t.ok?-2:1;else e.ene+=t.ok?1:-1;return t},
 /* ---- TRADUÇÃO ---- */
-ajeita(e){e.tp=e.tp||{};e.tw=e.tw||[];e.tc=e.tc||0;e.gs=e.gs||{s:0,e:0};e.pr=e.pr||{};return e},
+/* modo de tradução da leitura, escolhido antes de começar */
+MODO:{livre:['Tradução livre','Traduza páginas e palavras quando quiser, sem gastar pontos.'],custo:['Tradução com custo','Cada página custa 1 de Sorte. Cada 3 palavras custam 1 de Energia.'],sem:['Sem tradução','Só o inglês. Você ainda pode ouvir cada palavra e guardá-la no caderno.']},
+ajeita(e){if(!Object.hasOwn(this.MODO,e.modo||''))e.modo=Object.hasOwn(this.MODO,P.cfg?.modo||'')?P.cfg.modo:'custo';e.tp=e.tp||{};e.tw=e.tw||[];e.tc=e.tc||0;e.gs=e.gs||{s:0,e:0};e.pr=e.pr||{};return e},
 /* preço da página inteira agora; null = não dá para pagar; v 0 = já paga */
-custoPagina(e){this.ajeita(e);if(e.tp[e.sec])return{k:'',v:0};if(e.sor>3)return{k:'Sorte',v:1};if(e.ene>4)return{k:'Energia',v:2};return HIST[e.h].sec[e.sec].fim?{k:'Sorte',v:Math.min(1,e.sor)}:null},
-traduzPagina(e){const c=this.custoPagina(e);if(!c)return null;if(c.k){e.tp[e.sec]=1;if(c.k=='Sorte'){e.sor-=c.v;e.gs.s+=c.v}else{e.ene-=c.v;e.gs.e+=c.v}}return c},
+custoPagina(e){this.ajeita(e);if(e.modo=='sem')return null;if(e.modo=='livre')return{k:'',v:0};if(e.tp[e.sec])return{k:'',v:0};if(e.sor>3)return{k:'Sorte',v:1};if(e.ene>4)return{k:'Energia',v:2};return HIST[e.h].sec[e.sec].fim?{k:'Sorte',v:Math.min(1,e.sor)}:null},
+traduzPagina(e){const c=this.custoPagina(e);if(!c)return null;if(e.modo=='livre')e.tp[e.sec]=1;if(c.k){e.tp[e.sec]=1;if(c.k=='Sorte'){e.sor-=c.v;e.gs.s+=c.v}else{e.ene-=c.v;e.gs.e+=c.v}}return c},
 /* 3 palavras novas = 1 de Energia. Palavra já paga nesta partida, ou de página já paga, não custa de novo */
 palavraPaga(e,w,sec=e.sec){this.ajeita(e);return e.tw.includes(w)||!!e.tp[sec]},
-traduzPalavra(e,w){if(this.palavraPaga(e,w))return{n:e.tc,v:0};if(e.tc>=2&&e.ene<=1)return null;e.tw.push(w);e.tc++;if(e.tc<3)return{n:e.tc,v:0};e.tc=0;e.ene--;e.gs.e++;return{n:3,v:1}},
+traduzPalavra(e,w){if(this.palavraPaga(e,w))return{n:e.tc,v:0};if(e.modo=='sem')return null;if(e.modo=='livre'){e.tw.push(w);return{n:e.tc,v:0}}if(e.tc>=2&&e.ene<=1)return null;e.tw.push(w);e.tc++;if(e.tc<3)return{n:e.tc,v:0};e.tc=0;e.ene--;e.gs.e++;return{n:3,v:1}},
 /* voltar uma página não devolve o que se gastou com tradução */
-volta(antes,agora){this.ajeita(antes);this.ajeita(agora);antes.sor=Math.max(2,antes.sor-(agora.gs.s-antes.gs.s));antes.ene=Math.max(1,antes.ene-(agora.gs.e-antes.gs.e));antes.gs={...agora.gs};antes.tp={...agora.tp};antes.tw=[...agora.tw];antes.tc=agora.tc;return antes},
+volta(antes,agora){this.ajeita(antes);this.ajeita(agora);antes.sor=Math.max(2,antes.sor-(agora.gs.s-antes.gs.s));antes.ene=Math.max(1,antes.ene-(agora.gs.e-antes.gs.e));antes.modo=agora.modo;antes.gs={...agora.gs};antes.tp={...agora.tp};antes.tw=[...agora.tw];antes.tc=agora.tc;return antes},
 usa(e,i){if(i=='kit'){e.it=e.it.filter(x=>x!=i);return this.aplica(e,['stamina+6'])}if(i=='bananas'){e.it=e.it.filter(x=>x!=i);return this.aplica(e,['food+4'])}return null},
 /* páginas que um perfil consegue alcançar (sem olhar itens, marcas e medidores) */
 alcance(k,pf){const h=HIST[k],V=new Set([h.ini,'e_dead','e_cold','e_hungry','e_thirsty','sailed']),F=[...V],fora=o=>o.se.split('&').some(c=>c[0]=='!'?c.slice(1)==pf:h.perfis[c]&&c!=pf);while(F.length){const s=h.sec[F.pop()];if(s)for(const o of s.op)if(!fora(o))for(const a of[o.a,o.b,o.foge])if(a&&!V.has(a)){V.add(a);F.push(a)}}return V},

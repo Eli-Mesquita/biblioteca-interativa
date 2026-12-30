@@ -65,4 +65,5 @@ body[data-tema=survive] .med .trilho i{background:#1d6fa3}body[data-tema=survive
 button.ins:hover .aro{filter:brightness(1.12)}.nova{text-align:center;margin-bottom:14px}.nova .aro{width:168px;height:168px;padding:12px}.nova .res{margin:8px 0 0}@media(prefers-reduced-motion:no-preference){.nova .aro{animation:surge .5s steps(6)}@keyframes surge{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.12)}}}
 @media(max-width:620px){#topo #marca{width:auto}#topo #bCo{order:0}#topo nav{width:100%}#gL li{grid-template-columns:1fr auto}#gL .gs{grid-column:1/-1;grid-row:2}#gL .cx{max-width:120px}}
 .ops>.pri{background:var(--ac)}.mural{align-items:start}@media(max-width:620px){.mural{grid-template-columns:repeat(3,1fr);gap:16px 6px}.mural .aro{width:100px;height:100px;padding:7px}.ins{font-size:14px}.ins b{font-size:19px}#topo nav button{padding:4px 7px;font-size:15px}#topo nav{flex-wrap:nowrap;margin-left:-7px}}@media(max-width:350px){#topo nav button{padding:4px 5px;font-size:14px}#selo{margin-left:3px;padding:0 4px}}
+.modos{border:0;padding:0;margin:20px 0 0}.modos legend{padding:0;margin-bottom:4px}
 [hidden]{display:none!important}

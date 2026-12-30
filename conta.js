@@ -14,7 +14,7 @@ grava(){return this.poe(this.IX,{at:this.at,l:this.l,visita:this.visita})},
 chave(id=this.at){return id?CH+':'+id:CH},
 eu(){return this.l.find(c=>c.id==this.at)||null},
 /* junta o que foi salvo com os campos que surgiram depois */
-abre(id=this.at){const p=novoP(),g=this.le(this.chave(id));if(!g||typeof g!='object')return p;const r={...p,...g,fins:{...p.fins,...g.fins},vistas:{...p.vistas,...g.vistas},st:{...p.st,...g.st},cfg:{...p.cfg,...g.cfg}};if(r.cfg.modo!='imersao')r.cfg.modo='custo';return r},
+abre(id=this.at){const p=novoP(),g=this.le(this.chave(id));if(!g||typeof g!='object')return p;const r={...p,...g,fins:{...p.fins,...g.fins},vistas:{...p.vistas,...g.vistas},st:{...p.st,...g.st},cfg:{...p.cfg,...g.cfg}};if(!['livre','sem'].includes(r.cfg.modo))r.cfg.modo=r.cfg.modo=='imersao'?'sem':'custo';return r},
 /* erro no nome, ou '' se está bom */
 nomeRuim(n,id){n=n.trim();return n.length<2?'Escreva um nome com pelo menos 2 letras.':n.length>20?'Use no máximo 20 letras.':this.l.some(c=>c.id!=id&&c.nome.toLowerCase()==n.toLowerCase())?'Já existe uma conta com esse nome neste aparelho.':''},
 cria(nome,av,cor,p,id){this.indice();const c={id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,8),nome:nome.trim(),av,cor};if(!this.poe(CH+':'+c.id,p||novoP()))return null;this.l=this.l.filter(x=>x.id!=c.id).concat(c);return this.grava()?c:null},
@@ -29,6 +29,6 @@ for(const h in HIST){const S=HIST[h].sec;for(const i in ob(q.fins?.[h]))if(Objec
 const e=q.sv?.[h]?.e;if(e&&e.h==h&&Object.hasOwn(S,e.sec)&&!/[<>]/.test(JSON.stringify(e))&&[e.it,e.pi,e.cam].every(Array.isArray)&&[e.ene,e.ene0,e.hab,e.sor].every(Number.isFinite)&&e.m&&Object.keys(HIST[h].med).every(k=>Number.isFinite(e.m[k]))&&Object.hasOwn(HIST[h].perfis,e.perfil)){e.it=e.it.filter(i=>HIST[h].itens[i]||HIST[h].extra?.[i]);e.pi=e.pi.filter(i=>HIST[h].pistas[i]);e.cam=e.cam.filter(i=>Object.hasOwn(S,i));p.sv[h]={e,hist:[JSON.stringify(e)]}}
 if(typeof q.txt?.[h]=='string')(p.txt=p.txt||{})[h]=q.txt[h].slice(0,8000)}
 for(const k of['certo','erro'])for(const t in ob(q.st?.[k]))if(/^[\p{L}() -]{2,40}$/u.test(t))p.st[k][t]=n(q.st[k][t]);for(const k of['cons','trad','ouv'])p.st[k]=n(q.st?.[k]);
-const c=ob(q.cfg);for(const k of['som','antes','auto','orig','esc'])if(typeof c[k]=='boolean')p.cfg[k]=c[k];if(c.modo=='imersao')p.cfg.modo=c.modo;if([.9,1,1.2,1.45].includes(c.letra))p.cfg.letra=c.letra;if(c.vel==.75)p.cfg.vel=.75;
+const c=ob(q.cfg);for(const k of['som','antes','auto','orig','esc'])if(typeof c[k]=='boolean')p.cfg[k]=c[k];if(c.modo=='imersao')p.cfg.modo='sem';else if(['livre','sem'].includes(c.modo))p.cfg.modo=c.modo;if([.9,1,1.2,1.45].includes(c.letra))p.cfg.letra=c.letra;if(c.vel==.75)p.cfg.vel=.75;
 return{id:/^[a-z0-9]{8,24}$/.test(g.id)?g.id:null,nome:String(g.nome||'Visitante').replace(/\s+/g,' ').trim().slice(0,20)||'Visitante',av:this.AV.some(a=>a[0]==g.av)?g.av:'pound',cor:this.COR.some(a=>a[0]==g.cor)?g.cor:this.COR[0][0],p}}};
 Conta.inicia();
