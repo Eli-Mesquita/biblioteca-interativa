@@ -56,7 +56,7 @@ The radio makes a noise. You can hear a woman, but she is very far away.
 'Who... speaking?' she asks. 'Where...?' You have only a few seconds. What do you say?
 ~ O rádio faz um barulho. Dá para ouvir uma mulher, mas ela está muito longe.
 "Quem... falando?", ela pergunta. "Onde...?" Você só tem alguns segundos. O que você diz?
-q radio2 | radio3 | My plane is down near the white peak! | Diga que o seu avião caiu perto do pico branco.
+q radio2 | radio3 | My plane is down near the white peak! | Diga que o seu avião caiu perto do pico branco. | Tell the woman about your plane. Where is it?
 
 # radio2 | cockpit | radio | _called luck+1
 'White peak... understood... helicopter... two days...' says the woman. Then there is only noise. But somebody knows! Now you must stay alive for two days.
@@ -398,7 +398,7 @@ An old hunter is lying on the floor. His name is Sam, and his leg is broken. The
 'Three days,' he says. 'I am here for three days. My snowmobile is outside, but I cannot drive.' What do you ask him first?
 ~ Um velho caçador está caído no chão. O nome dele é Sam, e ele está com a perna quebrada. Há uma lareira, uma mesa e uma caixa grande de comida.
 "Três dias", ele diz. "Faz três dias que estou aqui. Minha moto de neve está lá fora, mas não consigo dirigir." O que você pergunta primeiro?
-q sam2 | sam3 | How can I help you? | Pergunte como você pode ajudá-lo.
+q sam2 | sam3 | How can I help you? | Pergunte como você pode ajudá-lo. | You want to help Sam. Ask him.
 > greedy | Eat his food first | Comer a comida dele primeiro | | food=8
 
 # greedy | cabin2 | sam | luck-2
@@ -459,7 +459,7 @@ You sing every song that you know. Then you sing them again. The night is very l
 # truck | snowroad | truck |
 Two yellow lights come round the corner. It is a big truck! It is moving fast on the ice. Can the driver see you? You have one second to say something.
 ~ Duas luzes amarelas surgem na curva. É um caminhão enorme! Ele vem rápido no gelo. Será que o motorista vê você? Você tem um segundo para dizer alguma coisa.
-q truck2 | trucknear | Please stop, I need help! | Peça que ele pare e diga que precisa de ajuda.
+q truck2 | trucknear | Please stop, I need help! | Peça que ele pare e diga que precisa de ajuda. | Speak to the driver. You need help.
 
 # trucknear | snowroad | truck | stamina-2
 The driver does not understand you, but he sees you at the last moment. The truck turns, and it stops in the snow. The driver jumps out. He is very angry, and then he sees your face.

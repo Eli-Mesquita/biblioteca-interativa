@@ -19,10 +19,22 @@ Quando o site do IFLEARN está acessível, Ajustes mostra a opção de usar as i
 | `motor.js` | regras: ficha, itens, perfis, clima, acampamento, combate (`prepara`, `rodada`) e preço da tradução (`custoPagina`, `traduzPalavra`) |
 | `telas.js`, `estilo.css`, `fontes.css` | tudo o que aparece na página |
 | `conta.js` | contas no aparelho (nome, avatar, progresso), exportar e importar por arquivo |
+| `pesquisa.js` | modo de pesquisa: códigos sorteados, modo de tradução travado, dados iguais, registro por página e tabelas em CSV |
 | `arte.js`, `pixel.js` | desenhos e sua conversão em pixel art. `PALCO`, em `arte.js`, diz quem aparece em cada página, onde e com que expressão |
 | `som.js` | efeitos e ambiente, gerados por código |
 | `voz.js`, `indice-voz.js`, `voz/` | narração (se mudar um texto em inglês, a gravação daquela página fica antiga) |
 | `iflearn.js` | página equivalente no IFLEARN original |
+
+## Modo de pesquisa
+
+Em Professores, "Ligar o modo de pesquisa neste computador" faz o navegador abrir sempre na tela de código.
+
+1. **Códigos:** a Área do pesquisador sorteia um código por aluno, em blocos de 12 dentro de cada turma. O código guarda a ordem das histórias e os dois modos de tradução, e confere erros de digitação. Sorteie uma vez só e guarde a lista.
+2. **Leitura:** 35 minutos de jogo e 10 livres (`Pesq.MIN`). Ficha (`Pesq.FICHA`) e dados (`Pesq.SEM`) são iguais para todos.
+3. **Português:** só aparece pela tradução da página, quando o modo permite. A interface e as regras continuam em português.
+4. **Dados:** ficam no navegador. Baixe o arquivo de cada computador e abra todos na Área do pesquisador para gerar as tabelas de páginas e de ações. O nome do aluno nunca é pedido.
+
+Ao mudar regras, textos ou registro, mude também `Pesq.VER`: a versão sai em cada linha das tabelas.
 
 ## Antes de enviar uma mudança
 

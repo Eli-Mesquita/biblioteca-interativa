@@ -2,7 +2,8 @@
    Regras: teste = 2 dados ≤ atributo; combate = 2 dados + Habilidade dos dois lados.
    O combate olha a situação (frio, fome, escuro, armas, pistas) e o preparo de quem joga: ver prepara() e rodada().
    Traduzir custa: a página inteira, 1 de Sorte; a cada 3 palavras avulsas, 1 de Energia: ver custoPagina() e traduzPalavra(). */
-const D=()=>1+Math.floor(Math.random()*6);
+/* Acaso.f, quando existe, dá os números no lugar de Math.random (ver pesquisa.js). d = dados, i = intenção do inimigo */
+const Acaso={f:null,n(k){return this.f?this.f(k):Math.random()}},D=()=>1+Math.floor(Acaso.n('d')*6);
 const HIST={
 londres:{nome:'Mystery in London',pt:'Mistério em Londres',txt:LONDRES,ini:'home',heroi:'Mycroft Pound',
  med:{time:{pt:'Tempo',en:'Time',ini:14,max:14,dica:'Meias horas até o navio partir. Se acabar, o Californian vai embora.'},warm:{pt:'Calor',en:'Warmth',ini:6,max:8,dica:'A neblina gela. Com 0, você perde 2 de Energia a cada página.'}},
@@ -23,7 +24,7 @@ if(c=='#'){s={id:f[0],cena:f[1],fig:f[2]||'',fx:(f[3]||'').split(' ').filter(Boo
 else if(c=='~'){pt=1;s.pt.push(f.join(' '))}
 else if(c=='>')s.op.push({t:'ir',a:f[0],en:f[1],pt:f[2],se:f[3]||'',fx:(f[4]||'').split(' ').filter(Boolean)});
 else if(c=='?'&&l[1]==' ')s.op.push({t:'teste',at:f[0],a:f[1],b:f[2],en:f[3],pt:f[4],se:f[5]||'',fx:(f[6]||'').split(' ').filter(Boolean)});
-else if(c=='q'&&l[1]==' ')s.op.push({t:'fala',a:f[0],b:f[1],en:f[2],pt:f[3],se:'',fx:[]});
+else if(c=='q'&&l[1]==' ')s.op.push({t:'fala',a:f[0],b:f[1],en:f[2],pt:f[3],pede:f[4],se:'',fx:[]});
 else if(c=='!')s.op.push({t:'luta',a:f[0],b:f[1],foge:f[2],en:f[3],pt:f[4],hab:+f[5],en0:+f[6],fig:f[7],se:'',fx:[]});
 else if(c=='$')s.fim={tipo:f[0],en:f[1],pt:f[2]};
 else(pt?s.pt:s.en).push(l)}
@@ -67,7 +68,7 @@ ataque(e,L){return e.hab+L.voce+L.prox+(e.ene<=4?1:0)},
 risco(e,L){const c=this.chance(this.ataque(e,L),L.hab,e.ene,L.en);return c>=.7?'vantagem sua':c>=.45?'luta equilibrada':c>=.22?'luta difícil':'muito perigosa'},
 /* o que o inimigo vai fazer aparece em inglês: quem entende escolhe melhor */
 GESTO:{mastim:{forte:['The dog runs at you with its mouth open.'],aberto:['The dog stops and looks at the door.'],comum:['The dog walks around you slowly.']},vane:{forte:['Mr Vane has the iron bar above his head.'],aberto:['Mr Vane turns his head and looks at the window.'],comum:['Mr Vane moves slowly and waits.']},thug:{forte:['The big man runs at you like a train.'],aberto:['The big man stops and drinks his beer.'],comum:['The big man looks at you and closes his hands.']},smuggler:{forte:['The man jumps at you with his knife.'],aberto:['The man looks back at his boat.'],comum:['The man walks slowly between the boxes.']},dorn:{forte:['Dorn jumps at you with the long knife.'],aberto:['Dorn hits a box and he falls to his knees.'],comum:['Dorn walks around you and smiles.']},wolf:{forte:['The wolf jumps at your face.'],aberto:['The wolf turns its head and listens.'],comum:['The wolf walks around you in the snow.']},bear:{forte:['The bear stands up and opens its arms.'],aberto:['The bear stops and smells your bag.'],comum:['The bear looks at you and does not move.']}},
-intencao(L){const x=Math.random();let t=x<.32?'forte':x<.58?'aberto':'comum';if(t==L.int&&t!='comum')t='comum';L.int=t;L.gesto=(this.GESTO[L.o.fig]||this.GESTO.smuggler)[t][0]},
+intencao(L){const x=Acaso.n('i');let t=x<.32?'forte':x<.58?'aberto':'comum';if(t==L.int&&t!='comum')t='comum';L.int=t;L.gesto=(this.GESTO[L.o.fig]||this.GESTO.smuggler)[t][0]},
 rodada(e,L,bonus=0,acao='golpe'){const a=[D(),D()],b=[D(),D()],def=acao=='defesa',it=L.int,A=a[0]+a[1]+this.ataque(e,L)+bonus+(def?2:it=='aberto'?2:0),B=b[0]+b[1]+L.hab;let r='empate',dano=0;L.prox=0;L.rod++;
 if(def){if(A>=B){r='segura';L.prox=it=='forte'?2:1}else{r='apanha';dano=it=='forte'?2:1;e.ene-=dano}}
 else if(A>B){r='acerta';dano=it=='aberto'?3:2;L.en-=dano}else if(B>A){r='apanha';dano=it=='forte'?4:2;e.ene-=dano}
@@ -76,7 +77,7 @@ sorteLuta(e,f,r){const t=this.testa(e,'luck');if(r=='acerta')f.en+=t.ok?-2:1;els
 /* ---- TRADUÇÃO ---- */
 /* modo de tradução da leitura, escolhido antes de começar */
 MODO:{livre:['Tradução livre','Traduza páginas e palavras quando quiser, sem gastar pontos.'],custo:['Tradução com custo','Cada página custa 1 de Sorte. Cada 3 palavras custam 1 de Energia.'],sem:['Sem tradução','Só o inglês. Você ainda pode ouvir cada palavra e guardá-la no caderno.']},
-ajeita(e){if(!Object.hasOwn(this.MODO,e.modo||''))e.modo=Object.hasOwn(this.MODO,P.cfg?.modo||'')?P.cfg.modo:'custo';e.tp=e.tp||{};e.tw=e.tw||[];e.tc=e.tc||0;e.gs=e.gs||{s:0,e:0};e.pr=e.pr||{};return e},
+ajeita(e){if(this.fixo)e.modo=this.fixo;if(!Object.hasOwn(this.MODO,e.modo||''))e.modo=Object.hasOwn(this.MODO,P.cfg?.modo||'')?P.cfg.modo:'custo';e.tp=e.tp||{};e.tw=e.tw||[];e.tc=e.tc||0;e.gs=e.gs||{s:0,e:0};e.pr=e.pr||{};return e},
 /* preço da página inteira agora; null = não dá para pagar; v 0 = já paga */
 custoPagina(e){this.ajeita(e);if(e.modo=='sem')return null;if(e.modo=='livre')return{k:'',v:0};if(e.tp[e.sec])return{k:'',v:0};if(e.sor>3)return{k:'Sorte',v:1};if(e.ene>4)return{k:'Energia',v:2};return HIST[e.h].sec[e.sec].fim?{k:'Sorte',v:Math.min(1,e.sor)}:null},
 traduzPagina(e){const c=this.custoPagina(e);if(!c)return null;if(e.modo=='livre')e.tp[e.sec]=1;if(c.k){e.tp[e.sec]=1;if(c.k=='Sorte'){e.sor-=c.v;e.gs.s+=c.v}else{e.ene-=c.v;e.gs.e+=c.v}}return c},

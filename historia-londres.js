@@ -3,7 +3,7 @@
    # id | cenário | figura | efeitos          ~ tradução
    > destino | escolha | tradução | condição | efeitos
    ? atributo | se passa | se falha | escolha | tradução | condição | efeitos     (teste de dados)
-   q acerto | erro | pergunta certa em inglês | o que você quer dizer   (monte a pergunta)
+   q acerto | erro | pergunta certa em inglês | pedido em português | pedido em inglês   (monte a pergunta; o português só aparece com a página traduzida)
    ! se vence | se perde | se foge | inimigo | tradução | Habilidade | Energia | figura
    $ win/mid/lose | título | tradução                                   (final) */
 const LONDRES=String.raw`
@@ -87,7 +87,7 @@ His shoes are clean. But the floor behind him is red with mud. What do you ask h
 ~ Um homem magro, com um bom casaco preto, abre a porta. Ele sorri, mas os olhos são frios.
 "Boa noite. Eu sou o senhor Vane. A loja está fechada."
 Os sapatos dele estão limpos. Mas o chão atrás dele está vermelho de lama. O que você pergunta?
-q vaneok | vanebad | Where were you at six o'clock? | Pergunte onde ele estava às seis horas.
+q vaneok | vanebad | Where were you at six o'clock? | Pergunte onde ele estava às seis horas. | Ask Mr Vane about six o'clock.
 > pub | Say goodbye and go back to the pub | Despedir-se e voltar ao pub
 
 # vaneok | shop | vane | *mud
@@ -166,7 +166,7 @@ You take a pencil and some paper. What do you write?
 ~ "O senhor conhece a mulher que está na rua?", você pergunta ao velho.
 "O quê?", ele diz. "Não consigo ouvir!" Ele põe a mão atrás da orelha.
 Você pega um lápis e papel. O que você escreve?
-q oldman2 | oldman3 | Who did you see tonight? | Pergunte quem ele viu hoje à noite.
+q oldman2 | oldman3 | Who did you see tonight? | Pergunte quem ele viu hoje à noite. | Ask the old man about the people in the street.
 > pub | Say thank you and talk to another person | Agradecer e falar com outra pessoa
 
 # oldman2 | pub | oldman | *earring
@@ -297,7 +297,7 @@ Rosy sits down. She cannot speak. How do you help her?
 ~ Uma moça de cabelo ruivo abre a porta branca.
 "Você é a Rosy?", você pergunta. "Tenho uma notícia ruim. Sua amiga Annie está no hospital."
 Rosy se senta. Ela não consegue falar. Como você a ajuda?
-q rosy2 | rosy3 | Can I get you some water? | Ofereça água a ela, com educação.
+q rosy2 | rosy3 | Can I get you some water? | Ofereça água a ela, com educação. | She needs some water. Ask her.
 > rosy3 | Ask her about Jack at once | Perguntar logo sobre o Jack
 
 # rosy2 | room | rosy | *names _ship _rosyfriend
@@ -326,7 +326,7 @@ Há uma ponte à sua frente. Há placas para a esquerda e para a direita.
 # bridge | docks | fisher |
 On the other side of the bridge there is an old man with a small boat. He is fishing. Next to him, a sailor is drinking tea.
 ~ Do outro lado da ponte há um velho com um barquinho. Ele está pescando. Ao lado dele, um marinheiro toma chá.
-q fisher | fisher2 | Where is the Californian? | Pergunte ao velho onde está o Californian.
+q fisher | fisher2 | Where is the Californian? | Pergunte ao velho onde está o Californian. | Ask the old man about the ship.
 > russian | Talk to the sailor | Falar com o marinheiro
 > docks | Go back across the bridge | Voltar pela ponte
 
@@ -432,7 +432,7 @@ The captain is a tall man with a grey beard. He is not happy to see you.
 ~ O capitão é um homem alto, de barba grisalha. Ele não fica feliz em ver você.
 "Sou detetive", você diz. "Preciso falar com um homem chamado Jack."
 "Tenho três Jacks", diz o capitão. "E não tenho tempo. O que o senhor quer?"
-q jacks | captain2 | Can I see them all? | Peça para ver todos eles.
+q jacks | captain2 | Can I see them all? | Peça para ver todos eles. | There are three Jacks. Ask the captain.
 > bribe | Show him the false money | Mostrar a ele o dinheiro falso | money
 > hold | Do not wait. Run down into the hold | Não esperar. Correr para o porão
 
@@ -496,7 +496,7 @@ His hand goes slowly to his pocket.
 ~ Este Jack tem um brinco de ouro. "Você conhece uma mulher chamada Annie?", você pergunta.
 "Não", ele diz, e sorri. "Não conheço nenhuma Annie."
 A mão dele vai devagar para o bolso.
-q pocket | dornrun | What do you have in your pocket? | Pergunte o que ele tem no bolso.
+q pocket | dornrun | What do you have in your pocket? | Pergunte o que ele tem no bolso. | Ask Jack about his pocket.
 > pocket | 'Your coat needs a button, Mr Dorn' | "Falta um botão no seu casaco, senhor Dorn" | button
 > pocket | 'Mr Vane's book has your name in it, Mr Dorn' | "O seu nome está no livro do senhor Vane, senhor Dorn" | ledger
 > pocket | 'Rosy knows you, Jack Dorn' | "A Rosy conhece você, Jack Dorn" | names&!ledger
@@ -555,7 +555,7 @@ Something hits you hard. You fall, and you feel a cold knife on your arm. A matc
 You see him first! He is sitting on a box of false money, and his knife is on the floor. His eyes are big and afraid.
 ~ Você o vê primeiro! Ele está sentado em uma caixa de dinheiro falso, e a faca está no chão. Os olhos dele estão arregalados de medo.
 ! dorndown | e_deck |  | Jack Dorn, surprised | Jack Dorn, surpreso | 10 | 10 | dorn
-q dorndown | holdbad | Put your hands up! | Dê a ordem: mãos para cima!
+q dorndown | holdbad | Put your hands up! | Dê a ordem: mãos para cima! | Stop him! You want to see his hands.
 
 # dorndown | deck | dornrope | *knife
 Dorn is on the floor with a rope around his hands. You have his knife. It is over... or is it?
