@@ -111,7 +111,7 @@ It is quiet in the forest. The trees are tall and the wind cannot come in. There
 You wake up in the dark. Something is moving between the trees. You see two yellow eyes, and then four, and then six. Wolves! The biggest one comes nearer.
 ~ Você acorda no escuro. Alguma coisa se mexe entre as árvores. Você vê dois olhos amarelos, depois quatro, depois seis. Lobos! O maior chega mais perto.
 > wolves2 | Take some fire and shout | Pegar um pedaço de madeira em chamas e gritar | _fire
-! wolfdown | e_wolves | | The big wolf | O lobo grande | 7 | 7 | wolf
+! wolfdown | e_wolves |  | The big wolf | O lobo grande | 10 | 12 | wolf
 ? luck | wolves2 | wolfbite | Stand up tall and do not run | Ficar de pé e não correr
 > wolfgift | Give it some food | Dar comida a ele | bananas | -bananas
 
@@ -224,7 +224,7 @@ You follow the tracks to a big tree. You look behind it, and you see a very big 
 ~ Você segue as pegadas até uma árvore grande. Olha atrás dela e vê um urso-pardo enorme. Ele fica de pé. É mais alto que uma porta. Você não quer comer este animal, mas talvez ele queira comer você.
 > bearaway | Walk away slowly. Do not look at its eyes | Afastar-se devagar, sem olhar nos olhos dele | | luck-1
 ? luck | bearaway | bearhit | Run! | Correr!
-! bearwin | e_bear | | The brown bear | O urso-pardo | 10 | 10 | bear
+! bearwin | e_bear |  | The brown bear | O urso-pardo | 12 | 14 | bear
 > bearaway | Throw your bananas and go | Jogar as bananas e ir embora | bananas | -bananas
 
 # bearhit | forest | bear | stamina-6

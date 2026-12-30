@@ -109,7 +109,7 @@ Ele vê o seu rosto e fecha a porta depressa. Agora você sabe: esse homem tem u
 # garden | shop | mastim |
 You open the garden door. It is very quiet. Then you hear a noise behind you. A big black dog is looking at you. It is not a friendly dog.
 ~ Você abre o portão do jardim. Está tudo muito quieto. Então ouve um barulho atrás de você. Um cachorrão preto está olhando para você. Não é um cachorro amigável.
-! office | e_dog | shop | The guard dog | O cão de guarda | 7 | 7 | mastim
+! office | e_dog | shop | The guard dog | O cão de guarda | 9 | 12 | mastim
 ? luck | office | shop | Stay still and speak softly to the dog | Ficar parado e falar baixinho com o cachorro
 
 # office | shop | ledger | *ledger _ship
@@ -127,7 +127,7 @@ Você ouve passos na escada.
 # caught | shop | vane |
 'Put that book down,' says Mr Vane. He has an iron bar in his hand. 'Those women were in my old house. They saw my work: false money, thousands of pounds. They know too much. And now you know too much, Mr Pound.'
 ~ "Largue esse livro", diz o senhor Vane. Ele tem uma barra de ferro na mão. "Aquelas mulheres estiveram na minha casa antiga. Elas viram o meu trabalho: dinheiro falso, milhares de libras. Elas sabem demais. E agora o senhor sabe demais, senhor Pound."
-! vanedown | e_cellar | | Mr Vane | O senhor Vane | 8 | 8 | vane
+! vanedown | e_cellar |  | Mr Vane | O senhor Vane | 10 | 12 | vane
 > vanedown | Blow your whistle! The police are near | Soprar o apito! A polícia está perto | whistle | -whistle
 
 # vanedown | shop | vane | _vane luck+1
@@ -205,7 +205,7 @@ You walk to the big man. He has a broken nose and very big hands.
 'You ask a lot of questions, old man,' he says. 'Somebody does not like that. Go home, or I am going to hit you.'
 ~ Você vai até o homem grande. Ele tem o nariz quebrado e mãos enormes.
 "Você faz muitas perguntas, velho", ele diz. "Tem alguém que não gosta disso. Vá para casa, ou eu vou bater em você."
-! thugwin | wake | pub | The big man | O homem grande | 8 | 7 | thug
+! thugwin | wake | pub | The big man | O homem grande | 10 | 12 | thug
 ? skill | thugwin | wake | Use your stick: hit his foot and push him | Usar a bengala: acertar o pé e empurrar | stick
 > pub | Say sorry and walk away | Pedir desculpas e se afastar
 
@@ -359,7 +359,7 @@ There are a lot of ships here, but the Californian is not one of them. Two men a
 'This is not your dock, old man,' he says.
 ~ Há muitos navios aqui, mas o Californian não é um deles. Dois homens estão pondo caixas pesadas em um barco. Eles param quando veem você. Um deles tem uma faca.
 "Esta não é a sua doca, velho", ele diz.
-! boxes | e_canada | docks | The man with the knife | O homem com a faca | 7 | 7 | smuggler
+! boxes | e_canada | docks | The man with the knife | O homem com a faca | 10 | 12 | smuggler
 ? luck | docks | canada2 | Run back into the fog | Correr de volta para a neblina
 > boxes | Blow your whistle | Soprar o apito | whistle | -whistle
 
@@ -514,7 +514,7 @@ Dorn stops smiling. He takes a long knife from his pocket, and there is blood on
 'You are a clever man, Mr Pound,' he says. 'But clever men die too!'
 ~ Dorn para de sorrir. Ele tira do bolso uma faca comprida, e há sangue nela.
 "O senhor é um homem esperto, senhor Pound", ele diz. "Mas homens espertos também morrem!"
-! dorndown | e_deck | hold | Jack Dorn, the killer | Jack Dorn, o assassino | 9 | 9 | dorn
+! dorndown | e_deck | hold | Jack Dorn, the killer | Jack Dorn, o assassino | 11 | 12 | dorn
 > reedhelp | Shout: 'Now, Reed!' | Gritar: "Agora, Reed!" | _reed
 
 # reedhelp | deck | jackm | luck+1
@@ -537,7 +537,7 @@ You close the big door. Dorn is hitting it from the inside. Then you smell smoke
 # firehold | hold | fire | stamina-2 luck+1
 The smoke is black and hot. You shout, and the sailors wake up and run. One, two, three... twelve! Then you see Dorn. His arm is burnt, but he still has the knife.
 ~ A fumaça é preta e quente. Você grita, e os marinheiros acordam e correm. Um, dois, três... doze! Então você vê Dorn. O braço dele está queimado, mas ele ainda tem a faca.
-! dorndown | e_deck | | Jack Dorn, hurt | Jack Dorn, ferido | 7 | 6 | dorn
+! dorndown | e_deck |  | Jack Dorn, hurt | Jack Dorn, ferido | 10 | 10 | dorn
 
 # hold | hold | | _semrelogio
 You are in the hold of the ship. It is very dark. You can hear the water, and you can hear somebody breathing. He is near you.
@@ -549,12 +549,12 @@ You are in the hold of the ship. It is very dark. You can hear the water, and yo
 # holdbad | hold | dorn | stamina-4
 Something hits you hard. You fall, and you feel a cold knife on your arm. A match burns, and you see a gold earring and a smile.
 ~ Alguma coisa bate em você com força. Você cai e sente uma faca fria no braço. Um fósforo se acende, e você vê um brinco de ouro e um sorriso.
-! dorndown | e_deck | | Jack Dorn, the killer | Jack Dorn, o assassino | 9 | 8 | dorn
+! dorndown | e_deck |  | Jack Dorn, the killer | Jack Dorn, o assassino | 11 | 12 | dorn
 
 # holdlamp | hold | dorn | *money
 You see him first! He is sitting on a box of false money, and his knife is on the floor. His eyes are big and afraid.
 ~ Você o vê primeiro! Ele está sentado em uma caixa de dinheiro falso, e a faca está no chão. Os olhos dele estão arregalados de medo.
-! dorndown | e_deck | | Jack Dorn, surprised | Jack Dorn, surpreso | 8 | 6 | dorn
+! dorndown | e_deck |  | Jack Dorn, surprised | Jack Dorn, surpreso | 10 | 10 | dorn
 q dorndown | holdbad | Put your hands up! | Dê a ordem: mãos para cima!
 
 # dorndown | deck | dornrope | *knife

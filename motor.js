@@ -1,5 +1,7 @@
 /* MOTOR — lê as histórias e aplica as regras. Não toca na tela: dá para testar em Node.
-   Regras: teste = 2 dados ≤ atributo; combate = 2 dados + Habilidade dos dois lados, quem perde a rodada perde 2 de Energia. */
+   Regras: teste = 2 dados ≤ atributo; combate = 2 dados + Habilidade dos dois lados.
+   O combate olha a situação (frio, fome, escuro, armas, pistas) e o preparo de quem joga: ver prepara() e rodada().
+   Traduzir custa: a página inteira, 1 de Sorte; a cada 3 palavras avulsas, 1 de Energia: ver custoPagina() e traduzPalavra(). */
 const D=()=>1+Math.floor(Math.random()*6);
 const HIST={
 londres:{nome:'Mystery in London',pt:'Mistério em Londres',txt:LONDRES,ini:'home',heroi:'Mycroft Pound',
@@ -27,7 +29,7 @@ else if(c=='$')s.fim={tipo:f[0],en:f[1],pt:f[2]};
 else(pt?s.pt:s.en).push(l)}
 h.finais=Object.values(h.sec).filter(x=>x.fim)}
 const Jogo={
-novo(k,perfil){const h=HIST[k],hab=D()+6,ene=D()+D()+12,sor=D()+6,m={};for(const i in h.med)m[i]=h.med[i].ini;return{h:k,perfil,hab,hab0:hab,ene,ene0:ene,sor,sor0:sor,it:[],pi:[],fl:[],m,sec:'',cam:[],camp:{},clima:0,n:0}},
+novo(k,perfil){const h=HIST[k],hab=D()+6,ene=D()+D()+12,sor=D()+6,m={};for(const i in h.med)m[i]=h.med[i].ini;return{h:k,perfil,hab,hab0:hab,ene,ene0:ene,sor,sor0:sor,it:[],pi:[],fl:[],m,sec:'',cam:[],camp:{},clima:0,n:0,tp:{},tw:[],tc:0,gs:{s:0,e:0},pr:{}}},
 tem(e,x){return e.it.includes(x)||e.pi.includes(x)||e.fl.includes(x)||e.perfil==x},
 pode(e,c){if(!c)return true;return c.split('&').every(x=>{const m=x.match(/^(\w+)(>=|<)(\d+)$/);if(m){const v=m[1]=='clues'?e.pi.length:e.m[m[1]];return m[2]=='<'?v<+m[3]:v>=+m[3]}return x[0]=='!'?!this.tem(e,x.slice(1)):this.tem(e,x)})},
 opcoes(e){return HIST[e.h].sec[e.sec].op.filter(o=>this.pode(e,o.se))},
@@ -46,9 +48,41 @@ if(e.ene<=0)return r.concat(this.entra(e,h.morte(e)));
 if(e.h=='londres'&&e.m.time<=0&&!this.tem(e,'_semrelogio')&&id!='leaving')return r.concat(this.entra(e,'sailed'));return r},
 alvo(e,at){return(at=='luck'?e.sor:e.hab+(e.perfil=='observer'||e.perfil=='climber'?1:0))},
 testa(e,at,bonus=0){const d=[D(),D()],lim=this.alvo(e,at)+bonus,ok=d[0]+d[1]<=lim;if(at=='luck')e.sor=Math.max(2,e.sor-1);return{d,lim,ok}},
-atq(e){return e.hab+(e.perfil=='boxer'?2:0)+(['stick','knife'].some(x=>e.it.includes(x))?1:0)+(e.pi.includes('claw')?1:0)},
-rodada(e,o,f,bonus){const a=[D(),D()],b=[D(),D()],A=a[0]+a[1]+this.atq(e)+bonus,B=b[0]+b[1]+o.hab;let r='empate';if(A>B){f.en-=2;r='acerta'}else if(B>A){e.ene-=2;r='apanha'}return{a,b,A,B,r}},
+/* ---- COMBATE ---- */
+/* chance de vencer só com golpes simples; ata e hab já somados */
+chance(ata,hab,ene,en){let g=0,p=0;for(let a=1;a<7;a++)for(let b=1;b<7;b++)for(let c=1;c<7;c++)for(let d=1;d<7;d++){const x=a+b+ata-c-d-hab;if(x>0)g++;else if(x<0)p++}g/=g+p;const n=Math.ceil(ene/2),m=Math.ceil(en/2),T=[...Array(n+1)].map((_,i)=>Array(m+1).fill(i?0:0));for(let i=1;i<=n;i++){T[i][0]=1;for(let k=1;k<=m;k++)T[i][k]=g*T[i][k-1]+(1-g)*T[i-1][k]}return n<1?0:T[n][m]},
+/* a situação muda o combate.
+   mods: [de quem, quanto, motivo], tudo mostrado na tela */
+prepara(e,o){const m=[],v=(n,t)=>m.push(['voce',n,t]),i=(n,t)=>m.push(['ini',n,t]),tem=x=>this.tem(e,x),bicho=['wolf','bear','mastim'].includes(o.fig);
+if(tem('boxer'))v(2,'Você sabe lutar boxe');if(tem('stick'))v(1,'A bengala mantém o inimigo longe');if(tem('knife'))v(1,e.h=='survive'?'Você tem a faca de caça':'Você tem a faca de Dorn');if(tem('claw'))v(1,'A garra do urso dá coragem');
+if(e.m.warm<=2)v(-1,'O frio deixa suas mãos lentas');if(e.h=='survive'){if(e.m.food<=1||e.m.water<=1)v(-1,'Fome ou sede tiram sua força');else if(e.m.warm>=5&&e.m.food>=4&&e.m.water>=4)v(1,'Você está aquecido e bem alimentado');if(e.clima==2&&!tem('coat'))v(-1,'A tempestade bate no seu rosto')}
+if(['garden','canada','wolves','holdbad'].includes(e.sec)){if(tem('_fire')&&o.fig=='wolf')i(-1,'O lobo tem medo do seu fogo');else if(tem('lamp'))v(1,'A lanterna mostra o inimigo no escuro');else v(-1,e.sec=='holdbad'?'Está escuro e ele atacou de surpresa':'Está escuro e você enxerga mal')}
+if(e.sec=='firehold')i(-1,'A fumaça queima os olhos dele');if(o.fig=='vane'&&tem('mud'))i(-1,'Você já conhece a mentira de Vane');if(o.fig=='dorn'&&e.pi.length>=5)i(-1,'Com tantas pistas, você prevê o que ele faz');if(o.fig=='thug'&&tem('whistle'))i(-1,'Ele viu o apito da polícia no seu bolso');
+if(tem('_heavy'))v(-1,'O ouro pesa na mochila');
+const so=q=>m.filter(x=>x[0]==q).reduce((a,x)=>a+x[1],0),V=so('voce'),L={o,mods:m,voce:V,hab:o.hab+so('ini'),en:o.en0,prox:0,rod:0},fraco=e.ene<=8;
+/* o inimigo se ajusta à ficha sorteada e à Energia (de -2 a +3); quem se prepara muito enfrenta 1 ponto a mais, mas item, fogo, comida e pista sempre valem a pena */
+let d=e.hab<=8?-1:e.hab>=11?1:0;if(fraco)d=-2;else{if(e.ene>=20)d++;if(V>=3)d++}L.hab+=d;if(d)m.push(['ini',d,d<0?(bicho?'O animal vê que você está fraco e se descuida':'O inimigo vê que você está fraco e se descuida'):(bicho?'O animal sente a sua força e fica mais feroz':'O inimigo vê a sua força e luta com tudo')]);
+L.en0=L.en;L.ch0=this.chance(e.hab+V,L.hab,e.ene,L.en);this.intencao(L);return L},
+ataque(e,L){return e.hab+L.voce+L.prox+(e.ene<=4?1:0)},
+risco(e,L){const c=this.chance(this.ataque(e,L),L.hab,e.ene,L.en);return c>=.7?'vantagem sua':c>=.45?'luta equilibrada':c>=.22?'luta difícil':'muito perigosa'},
+/* o que o inimigo vai fazer aparece em inglês: quem entende escolhe melhor */
+GESTO:{mastim:{forte:['The dog runs at you with its mouth open.'],aberto:['The dog stops and looks at the door.'],comum:['The dog walks around you slowly.']},vane:{forte:['Mr Vane has the iron bar above his head.'],aberto:['Mr Vane turns his head and looks at the window.'],comum:['Mr Vane moves slowly and waits.']},thug:{forte:['The big man runs at you like a train.'],aberto:['The big man stops and drinks his beer.'],comum:['The big man looks at you and closes his hands.']},smuggler:{forte:['The man jumps at you with his knife.'],aberto:['The man looks back at his boat.'],comum:['The man walks slowly between the boxes.']},dorn:{forte:['Dorn jumps at you with the long knife.'],aberto:['Dorn hits a box and he falls to his knees.'],comum:['Dorn walks around you and smiles.']},wolf:{forte:['The wolf jumps at your face.'],aberto:['The wolf turns its head and listens.'],comum:['The wolf walks around you in the snow.']},bear:{forte:['The bear stands up and opens its arms.'],aberto:['The bear stops and smells your bag.'],comum:['The bear looks at you and does not move.']}},
+intencao(L){const x=Math.random();let t=x<.32?'forte':x<.58?'aberto':'comum';if(t==L.int&&t!='comum')t='comum';L.int=t;L.gesto=(this.GESTO[L.o.fig]||this.GESTO.smuggler)[t][0]},
+rodada(e,L,bonus=0,acao='golpe'){const a=[D(),D()],b=[D(),D()],def=acao=='defesa',it=L.int,A=a[0]+a[1]+this.ataque(e,L)+bonus+(def?2:it=='aberto'?2:0),B=b[0]+b[1]+L.hab;let r='empate',dano=0;L.prox=0;L.rod++;
+if(def){if(A>=B){r='segura';L.prox=it=='forte'?2:1}else{r='apanha';dano=it=='forte'?2:1;e.ene-=dano}}
+else if(A>B){r='acerta';dano=it=='aberto'?3:2;L.en-=dano}else if(B>A){r='apanha';dano=it=='forte'?4:2;e.ene-=dano}
+this.intencao(L);return{a,b,A,B,r,dano,it,gesto:L.gesto}},
 sorteLuta(e,f,r){const t=this.testa(e,'luck');if(r=='acerta')f.en+=t.ok?-2:1;else e.ene+=t.ok?1:-1;return t},
+/* ---- TRADUÇÃO ---- */
+ajeita(e){e.tp=e.tp||{};e.tw=e.tw||[];e.tc=e.tc||0;e.gs=e.gs||{s:0,e:0};e.pr=e.pr||{};return e},
+/* preço da página inteira agora; null = não dá para pagar; v 0 = já paga */
+custoPagina(e){this.ajeita(e);if(e.tp[e.sec])return{k:'',v:0};if(e.sor>3)return{k:'Sorte',v:1};if(e.ene>4)return{k:'Energia',v:2};return HIST[e.h].sec[e.sec].fim?{k:'Sorte',v:Math.min(1,e.sor)}:null},
+traduzPagina(e){const c=this.custoPagina(e);if(!c)return null;if(c.k){e.tp[e.sec]=1;if(c.k=='Sorte'){e.sor-=c.v;e.gs.s+=c.v}else{e.ene-=c.v;e.gs.e+=c.v}}return c},
+/* 3 palavras novas = 1 de Energia. Palavra já paga nesta partida, ou de página já paga, não custa de novo */
+palavraPaga(e,w,sec=e.sec){this.ajeita(e);return e.tw.includes(w)||!!e.tp[sec]},
+traduzPalavra(e,w){if(this.palavraPaga(e,w))return{n:e.tc,v:0};if(e.tc>=2&&e.ene<=1)return null;e.tw.push(w);e.tc++;if(e.tc<3)return{n:e.tc,v:0};e.tc=0;e.ene--;e.gs.e++;return{n:3,v:1}},
+/* voltar uma página não devolve o que se gastou com tradução */
+volta(antes,agora){this.ajeita(antes);this.ajeita(agora);antes.sor=Math.max(2,antes.sor-(agora.gs.s-antes.gs.s));antes.ene=Math.max(1,antes.ene-(agora.gs.e-antes.gs.e));antes.gs={...agora.gs};antes.tp={...agora.tp};antes.tw=[...agora.tw];antes.tc=agora.tc;return antes},
 usa(e,i){if(i=='kit'){e.it=e.it.filter(x=>x!=i);return this.aplica(e,['stamina+6'])}if(i=='bananas'){e.it=e.it.filter(x=>x!=i);return this.aplica(e,['food+4'])}return null},
 /* páginas que um perfil consegue alcançar (sem olhar itens, marcas e medidores) */
 alcance(k,pf){const h=HIST[k],V=new Set([h.ini,'e_dead','e_cold','e_hungry','e_thirsty','sailed']),F=[...V],fora=o=>o.se.split('&').some(c=>c[0]=='!'?c.slice(1)==pf:h.perfis[c]&&c!=pf);while(F.length){const s=h.sec[F.pop()];if(s)for(const o of s.op)if(!fora(o))for(const a of[o.a,o.b,o.foge])if(a&&!V.has(a)){V.add(a);F.push(a)}}return V},

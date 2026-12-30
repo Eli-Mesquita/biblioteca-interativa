@@ -15,10 +15,10 @@ Quando o site do IFLEARN está acessível, Ajustes mostra a opção de usar as i
 |---|---|
 | `historia-londres.js`, `historia-survive.js` | textos, escolhas, testes, combates e finais (o formato está explicado no topo do primeiro) |
 | `dicionario.js` | tradução palavra por palavra e verbos irregulares |
-| `aula.js` | banco de gramática, exercícios, caderno de revisão e microfone |
-| `motor.js` | regras: ficha, itens, perfis, clima, acampamento |
+| `aula.js` | exercícios tirados das frases de cada página, sessão sem repetição, caderno de revisão e microfone |
+| `motor.js` | regras: ficha, itens, perfis, clima, acampamento, combate (`prepara`, `rodada`) e preço da tradução (`custoPagina`, `traduzPalavra`) |
 | `telas.js`, `estilo.css`, `fontes.css` | tudo o que aparece na página |
-| `arte.js`, `pixel.js` | desenhos e sua conversão em pixel art |
+| `arte.js`, `pixel.js` | desenhos e sua conversão em pixel art. `PALCO`, em `arte.js`, diz quem aparece em cada página, onde e com que expressão |
 | `som.js` | efeitos e ambiente, gerados por código |
 | `voz.js`, `indice-voz.js`, `voz/` | narração (se mudar um texto em inglês, a gravação daquela página fica antiga) |
 | `iflearn.js` | página equivalente no IFLEARN original |
