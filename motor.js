@@ -33,23 +33,25 @@ pode(e,c){if(!c)return true;return c.split('&').every(x=>{const m=x.match(/^(\w+
 opcoes(e){return HIST[e.h].sec[e.sec].op.filter(o=>this.pode(e,o.se))},
 /* aplica efeitos; devolve a lista do que mudou, para a tela mostrar */
 aplica(e,fx){const h=HIST[e.h],r=[];const muda=(k,v,fixo)=>{if(k=='stamina'){const a=e.ene;e.ene=fixo?v:Math.min(e.ene0,e.ene+v);if(e.ene!=a)r.push(['Energia',e.ene-a])}else if(k=='luck'){const a=e.sor;e.sor=Math.max(2,Math.min(12,e.sor+v));if(e.sor!=a)r.push(['Sorte',e.sor-a])}
-else if(h.med[k]){if(k=='time'&&this.tem(e,'_aboard'))return;if(k=='warm'&&!fixo&&v<0&&this.tem(e,'coat'))v++;const a=e.m[k];e.m[k]=Math.max(0,Math.min(h.med[k].max,fixo?(k=='food'||k=='water'?Math.max(a,v):Math.min(a,v)):a+v));if(e.m[k]!=a)r.push([h.med[k].pt,e.m[k]-a])}};
+else if(h.med[k]){if(k=='time'&&this.tem(e,'_semrelogio'))return;if(k=='warm'&&!fixo&&v<0&&this.tem(e,'coat'))v++;const a=e.m[k];e.m[k]=Math.max(0,Math.min(h.med[k].max,fixo?(k=='food'||k=='water'?Math.max(a,v):Math.min(a,v)):a+v));if(e.m[k]!=a)r.push([h.med[k].pt,e.m[k]-a])}};
 for(const x of fx){let m;if(x=='pack'||x=='camp')continue;if(x=='walk'){const d=D();e.clima=d<4?0:d<6?1:2;e.fl=e.fl.filter(f=>f!='_fire');r.push(['clima',CLIMAS[e.clima][1]]);muda('warm',-CLIMAS[e.clima][2]);muda('food',-1);muda('water',-1)}
 else if(m=x.match(/^(\w+)([+-]\d+)$/))muda(m[1],+m[2]);else if(m=x.match(/^(\w+)=(\d+)$/))muda(m[1],+m[2],1);
 else if(x[0]=='*'){const p=x.slice(1);if(!e.pi.includes(p)){e.pi.push(p);r.push(['pista',p])}}else if(x[0]=='_'){if(!e.fl.includes(x))e.fl.push(x)}
-else if(x[0]=='-'||x[0]=='!'){const p=x.slice(1);if(e.it.includes(p))r.push(['perde',p]);e.it=e.it.filter(i=>i!=p);e.fl=e.fl.filter(i=>i!=p)}
+else if(x[0]=='-'){const p=x.slice(1);/* quem perde a mochila pesada perde o ouro */if(p=='_heavy'&&e.fl.includes(p)&&e.pi.includes('gold')){e.pi=e.pi.filter(i=>i!='gold');r.push(['perde','gold'])}if(e.it.includes(p))r.push(['perde',p]);e.it=e.it.filter(i=>i!=p);e.fl=e.fl.filter(i=>i!=p)}
 else if(x[0]=='+'){const p=x.slice(1);if(!e.it.includes(p)){e.it.push(p);r.push(['item',p])}}}return r},
 /* entra numa página; pode desviar para um final por medidor zerado */
 entra(e,id){const h=HIST[e.h];const s=h.sec[id];if(!s)throw new Error('página '+id);e.sec=id;e.cam.push(id);e.n++;let r=this.aplica(e,s.fx);if(s.fim)return r;
 for(const k in e.m)if(k!='time'&&e.m[k]<=0){e.ene-=2;r.push([h.med[k].pt+' em zero: Energia',-2])}
 if(e.ene<=0)return r.concat(this.entra(e,h.morte(e)));
-if(e.h=='londres'&&e.m.time<=0&&!this.tem(e,'_aboard')&&id!='leaving')return r.concat(this.entra(e,'sailed'));return r},
+if(e.h=='londres'&&e.m.time<=0&&!this.tem(e,'_semrelogio')&&id!='leaving')return r.concat(this.entra(e,'sailed'));return r},
 alvo(e,at){return(at=='luck'?e.sor:e.hab+(e.perfil=='observer'||e.perfil=='climber'?1:0))},
 testa(e,at,bonus=0){const d=[D(),D()],lim=this.alvo(e,at)+bonus,ok=d[0]+d[1]<=lim;if(at=='luck')e.sor=Math.max(2,e.sor-1);return{d,lim,ok}},
 atq(e){return e.hab+(e.perfil=='boxer'?2:0)+(['stick','knife'].some(x=>e.it.includes(x))?1:0)+(e.pi.includes('claw')?1:0)},
 rodada(e,o,f,bonus){const a=[D(),D()],b=[D(),D()],A=a[0]+a[1]+this.atq(e)+bonus,B=b[0]+b[1]+o.hab;let r='empate';if(A>B){f.en-=2;r='acerta'}else if(B>A){e.ene-=2;r='apanha'}return{a,b,A,B,r}},
 sorteLuta(e,f,r){const t=this.testa(e,'luck');if(r=='acerta')f.en+=t.ok?-2:1;else e.ene+=t.ok?1:-1;return t},
 usa(e,i){if(i=='kit'){e.it=e.it.filter(x=>x!=i);return this.aplica(e,['stamina+6'])}if(i=='bananas'){e.it=e.it.filter(x=>x!=i);return this.aplica(e,['food+4'])}return null},
+/* páginas que um perfil consegue alcançar (sem olhar itens, marcas e medidores) */
+alcance(k,pf){const h=HIST[k],V=new Set([h.ini,'e_dead','e_cold','e_hungry','e_thirsty','sailed']),F=[...V],fora=o=>o.se.split('&').some(c=>c[0]=='!'?c.slice(1)==pf:h.perfis[c]&&c!=pf);while(F.length){const s=h.sec[F.pop()];if(s)for(const o of s.op)if(!fora(o))for(const a of[o.a,o.b,o.foge])if(a&&!V.has(a)){V.add(a);F.push(a)}}return V},
 /* acampamento: 3 ações por parada */
 ACAO:{fogo:['Make a fire','Fazer fogo'],agua:['Melt some snow','Derreter neve'],armadilha:['Set a trap for a rabbit','Armar uma armadilha para coelho'],descanso:['Rest by the fire','Descansar perto do fogo']},
 acampa(e,q,bonus=0){const c=e.camp[e.sec]||0;if(c>=3)return null;e.camp[e.sec]=c+1;const fogo=this.tem(e,'_fire');

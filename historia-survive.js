@@ -20,7 +20,7 @@ The trees break the plane, but they also stop it. You hit your head, and there i
 ~ As árvores quebram o avião, mas também o fazem parar. Você bate a cabeça, e há sangue no seu rosto. Você sai devagar. Está anoitecendo, e o vento é muito frio.
 > bag | Look for useful things in the plane | Procurar coisas úteis no avião
 
-# lakeland | wreck | plane | luck+1 _soft
+# lakeland | wreck | plane | luck+1
 You see a long white field and you land there. The plane stops softly. You are a very good pilot! But now the engine is dead, the sun is going down, and you are alone in the mountains.
 ~ Você vê um campo branco e comprido e pousa ali. O avião para suavemente. Você pilota muito bem! Mas agora o motor morreu, o sol está se pondo, e você está a sós nas montanhas.
 > bag | Look for useful things in the plane | Procurar coisas úteis no avião
@@ -45,7 +45,7 @@ You open the radio. There are a lot of small wires, red, blue and yellow. One of
 > radiook | You know this radio. Repair it | Você conhece este rádio. Consertar | pilot
 > night1 | Leave it and think again | Deixar para lá e pensar de novo
 
-# radiobad | cockpit | radio | stamina-1 _noradio
+# radiobad | cockpit | radio | stamina-1
 There is a small blue light, and then there is smoke. The radio is dead now, and your fingers hurt.
 ~ Há uma luzinha azul e depois fumaça. O rádio morreu de vez, e seus dedos doem.
 > inplane | Sleep in the plane | Dormir no avião
@@ -70,7 +70,7 @@ q radio2 | radio3 | My plane is down near the white peak! | Diga que o seu aviã
 > inplane | Sleep in the plane | Dormir no avião
 > slope | Walk down to the trees | Descer a pé até as árvores
 
-# drink | wreck | bottle | -whisky _drunk
+# drink | wreck | bottle | -whisky
 You drink a little, and your mouth is hot. You drink a little more. You do not feel the cold now, and you want to close your eyes. It is a bad idea to sleep here.
 ~ Você bebe um pouco, e a boca fica quente. Bebe mais um pouco. Agora não sente o frio e quer fechar os olhos. É má ideia dormir aqui.
 ? luck | slope | e_whisky | Stand up and hit your face with snow | Levantar-se e esfregar neve no rosto
@@ -120,7 +120,7 @@ The wolf jumps and it bites your leg. You hit it with a piece of wood, and it go
 ~ O lobo pula e morde a sua perna. Você bate nele com um pedaço de madeira, e ele volta para o escuro. Você não dorme mais.
 > split | Walk on in the morning | Seguir viagem de manhã | | walk
 
-# wolfdown | night | wolf | luck+1 _wolfskin warm+2
+# wolfdown | night | wolf | luck+1 warm+2
 The big wolf is dead, and the others run away. You feel sorry for it. But its fur is thick and warm, and you put it around your neck.
 ~ O lobo grande está morto, e os outros fogem. Você sente pena dele. Mas o pelo é grosso e quente, e você o põe em volta do pescoço.
 > split | Walk on in the morning | Seguir viagem de manhã | | walk
@@ -333,7 +333,7 @@ You wake up early. There is a loud noise in the sky, and you run out. It is a he
 > mirror | Use a piece of glass from the plane and the sun | Usar um caco de vidro do avião e o sol | pilot
 > sleepmore | Go back to sleep. You are very tired | Voltar a dormir. Você está com muito sono
 
-# shout | sky | heli | _shout
+# shout | sky | heli |
 You shout and you wave your arms. The helicopter turns, and it comes back for a minute. You can see a man with a red hat! Then it goes up over the mountain.
 ~ Você grita e acena com os braços. O helicóptero vira e volta por um minuto. Dá para ver um homem de boné vermelho! Depois ele sobe por cima da montanha.
 > runheli | Run after it | Correr atrás dele

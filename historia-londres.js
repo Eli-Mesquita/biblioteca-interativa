@@ -2,7 +2,7 @@
    Formato (lido por motor.js):
    # id | cenário | figura | efeitos          ~ tradução
    > destino | escolha | tradução | condição | efeitos
-   ? atributo | se passa | se falha | escolha | tradução | condição     (teste de dados)
+   ? atributo | se passa | se falha | escolha | tradução | condição | efeitos     (teste de dados)
    q acerto | erro | pergunta certa em inglês | o que você quer dizer   (monte a pergunta)
    ! se vence | se perde | se foge | inimigo | tradução | Habilidade | Energia | figura
    $ win/mid/lose | título | tradução                                   (final) */
@@ -24,9 +24,9 @@ You look at the clock. It is five o'clock.
 ~ Você tem uma mala pequena. Não dá para levar tudo, então é preciso escolher.
 "Seis mulheres morreram por causa desse homem", diz o inspetor. "Ele sempre tem uma faca comprida. E é rápido."
 Você olha o relógio. São cinco horas.
-> street | Go to Whitechapel with the inspector | Ir a Whitechapel com o inspetor
+> street | Go to Whitechapel with the inspector | Ir a Whitechapel com o inspetor | | time-1 warm-1
 
-# street | street | annie | time-1 warm-1
+# street | street | annie |
 You arrive in Whitechapel. There is fog everywhere. A young woman is lying in the street, near a pub called the Rose and Crown. She cannot speak.
 On the wet road you can see the tracks of a bicycle. The lights in the pub are warm and yellow.
 ~ Você chega a Whitechapel. Há neblina por toda parte. Uma moça está caída na rua, perto de um pub chamado Rose and Crown. Ela não consegue falar.
@@ -64,7 +64,7 @@ You follow the bicycle tracks through the fog. They go left, then right, and the
 ~ Você segue as marcas da bicicleta pela neblina. Elas vão para a esquerda, depois para a direita, e chegam a uma rua grande. Há muitos cavalos aqui, e o chão está muito escuro.
 > shop | Light your lamp and look for the tracks | Acender a lanterna e procurar as marcas | lamp
 ? luck | shop | lost | Walk on and hope | Seguir em frente e torcer | !lamp
-> street | Go back to the Rose and Crown | Voltar ao Rose and Crown
+> street | Go back to the Rose and Crown | Voltar ao Rose and Crown | | time-1 warm-1
 
 # lost | road | | time-1 warm-1
 You walk up and down the road for a long time. You see horses, dogs and fog, but you do not see any tracks. You are cold and angry.
@@ -112,7 +112,7 @@ You open the garden door. It is very quiet. Then you hear a noise behind you. A 
 ! office | e_dog | shop | The guard dog | O cão de guarda | 7 | 7 | mastim
 ? luck | office | shop | Stay still and speak softly to the dog | Ficar parado e falar baixinho com o cachorro
 
-# office | shop | ledger | *ledger
+# office | shop | ledger | *ledger _ship
 You are in a small office. There is a black book on the table. You open it and you read:
 'Jack Dorn, the Californian. Five pounds.' You see this line seven times. There is a woman's name next to every line. The last name is Annie.
 So Mr Vane pays the killer! But why?
@@ -135,7 +135,7 @@ Mr Vane is on the floor. Two policemen run in and they take him away.
 'You have me,' he says. 'But you do not have Jack Dorn. His ship leaves at midnight!'
 ~ O senhor Vane está no chão. Dois policiais entram correndo e o levam.
 "Vocês me pegaram", ele diz. "Mas não pegaram Jack Dorn. O navio dele parte à meia-noite!"
-> docks | Run to the London docks | Correr para as docas de Londres
+> docks | Run to the London docks | Correr para as docas de Londres | | time-1 warm-1
 > pub | Go to the Rose and Crown and ask about Jack Dorn | Ir ao Rose and Crown e perguntar sobre Jack Dorn
 
 # pub | pub | pubfolk | warm+2
@@ -150,9 +150,9 @@ Há um homem grande de pé, perto da porta. Ele está ouvindo.
 > thug | Talk to the big man near the door | Falar com o homem grande perto da porta | !_thug
 > soup | Buy some hot soup and sit down | Comprar uma sopa quente e se sentar | !_soup | _soup
 > cable | Go to Cable Street | Ir à Cable Street | _cable&!letter
-> limehouse | Go to Limehouse Street | Ir à Limehouse Street | _lime&!_rosy
-> docks | Go to the docks and look for the Californian | Ir às docas procurar o Californian | _ship
-> street | Go out into the street | Sair para a rua
+> limehouse | Go to Limehouse Street | Ir à Limehouse Street | _lime
+> docks | Go to the docks and look for the Californian | Ir às docas procurar o Californian | _ship | time-1 warm-1
+> street | Go out into the street | Sair para a rua | | time-1 warm-1
 
 # soup | pub | pubfolk | stamina+4 warm+2 time-1
 The soup is hot and there is a lot of bread. You eat slowly and you listen to the people. After half an hour you feel strong again.
@@ -215,7 +215,7 @@ The big man sits on the floor and holds his head.
 ~ O homem grande está sentado no chão, segurando a cabeça.
 "Pare!", ele diz. "O senhor Vane me paga. Ele vende bicicletas. Eu vigio a rua para ele, e o Jack Dorn faz o trabalho sujo. O Jack é marinheiro do Californian. Ele parte à meia-noite."
 > pub | Let him go and look around | Deixá-lo ir e olhar em volta
-> docks | Go to the docks at once | Ir às docas imediatamente
+> docks | Go to the docks at once | Ir às docas imediatamente | | time-1 warm-1
 
 # wake | street | | stamina=6 time-3 warm-1
 You open your eyes. You are lying in a dark street and your head hurts. How long did you sleep? You look at your watch. It is very late!
@@ -237,7 +237,7 @@ Annie's room is very small. There is a bed, a table and one chair. A woman comes
 "Que horror! A melhor amiga dela é a Rosy, da Limehouse Street. E aquele é o Jack, o namorado, no retrato. Ele é um bom rapaz."
 > photo | Look at the picture | Olhar o retrato | !photo | _lime
 > letter | Look under the bed | Olhar debaixo da cama | !letter | _lime
-> limehouse | Go to Limehouse Street | Ir à Limehouse Street | !_rosy | _lime
+> limehouse | Go to Limehouse Street | Ir à Limehouse Street | | _lime
 > pub | Go back to the Rose and Crown | Voltar ao Rose and Crown | | _lime
 
 # photo | room | photo | *photo
@@ -251,12 +251,12 @@ There is a box under the bed. In the box there is a letter:
 ~ Há uma caixa debaixo da cama. Na caixa há uma carta:
 "Querida Annie, meu navio, o Californian, parte para a Índia à meia-noite. Encontre-me no Rose and Crown. Tenha cuidado! Dorn sabe que você viu o dinheiro. Não fale com ele. Com amor, Jack."
 > annie | Look around the room again | Olhar o quarto outra vez
-> docks | Go to the docks and find the Californian | Ir às docas e encontrar o Californian
+> docks | Go to the docks and find the Californian | Ir às docas e encontrar o Californian | | time-1 warm-1
 
 # limehouse | doors | | time-1 warm-1
 You are in Limehouse Street. The fog comes from the river and it is very cold. You can see three doors: a white door, a blue door and a red door. Which door do you want to try?
 ~ Você está na Limehouse Street. A neblina vem do rio e faz muito frio. Você vê três portas: uma branca, uma azul e uma vermelha. Que porta quer tentar?
-> white | Knock at the white door | Bater à porta branca
+> white | Knock at the white door | Bater à porta branca | !_rosy
 > blue | Knock at the blue door | Bater à porta azul
 > red | Knock at the red door | Bater à porta vermelha | !coat2
 > pub | Go back to the Rose and Crown | Voltar ao Rose and Crown
@@ -266,7 +266,8 @@ An old man opens the blue door. He gives you a cup of hot tea.
 'Rosy? No, she does not live here,' he says. 'She lives in the white house. And be careful, sir. A bad man sleeps in the red house. He is a sailor.'
 ~ Um velho abre a porta azul. Ele lhe dá uma xícara de chá quente.
 "A Rosy? Não, ela não mora aqui", ele diz. "Ela mora na casa branca. E tenha cuidado, senhor. Um homem mau dorme na casa vermelha. É um marinheiro."
-> white | Go to the white door | Ir à porta branca
+> white | Go to the white door | Ir à porta branca | !_rosy
+> limehouse | Say thank you and go back to the street | Agradecer e voltar para a rua
 > red | Go to the red door | Ir à porta vermelha | !coat2
 
 # red | doors | |
@@ -282,7 +283,7 @@ On the table there is a card: 'J. Dorn, bed 12, the Californian'.
 ~ O quarto cheira a peixe e cerveja velha. Atrás da porta há um casacão azul. Falta um botão dourado, e há sangue na manga.
 Na mesa há um cartão: "J. Dorn, cama 12, o Californian".
 > limehouse | Take the coat and go out | Pegar o casaco e sair | | _ship
-> docks | Run to the docks | Correr para as docas | | _ship
+> docks | Run to the docks | Correr para as docas | | _ship time-1 warm-1
 
 # redbad | doors | police | time-1
 'Hey! What are you doing?' A policeman comes out of the fog. 'Are you a thief?' You tell him your name, but he does not believe you. You lose a lot of time.
@@ -304,16 +305,16 @@ Rosy drinks the water, and then she looks at you.
 'You are kind,' she says. 'Listen. There are two Jacks on the same ship. Jack Reed is Annie's boyfriend, and he is a good man. Jack Dorn is his enemy. Find Jack Dorn! The ship is the Californian. I want to help you.'
 ~ Rosy bebe a água e depois olha para você.
 "O senhor é gentil", ela diz. "Escute. Há dois Jacks no mesmo navio. Jack Reed é o namorado da Annie, e é um homem bom. Jack Dorn é inimigo dele. Encontre Jack Dorn! O navio é o Californian. Eu quero ajudar."
-> docks | Go to the docks with Rosy | Ir às docas com a Rosy
-> pub | Tell her to stay at home, and go to the pub | Pedir que ela fique em casa e ir ao pub | | !_rosyfriend
+> docks | Go to the docks with Rosy | Ir às docas com a Rosy | | time-1 warm-1
+> pub | Tell her to stay at home, and go to the pub | Pedir que ela fique em casa e ir ao pub | | -_rosyfriend
 
 # rosy3 | room | rosy | _ship time-1
 Rosy cries for a long time. 'Annie has a boyfriend,' she says at last. 'He is a sailor and his name is Jack. His ship is the Californian. Please go now.' She closes the door.
 ~ Rosy chora por muito tempo. "A Annie tem um namorado", ela diz por fim. "É marinheiro e se chama Jack. O navio dele é o Californian. Por favor, vá embora." Ela fecha a porta.
-> docks | Go to the London docks | Ir às docas de Londres
+> docks | Go to the London docks | Ir às docas de Londres | | time-1 warm-1
 > pub | Go back to the Rose and Crown | Voltar ao Rose and Crown
 
-# docks | docks | | time-1 warm-1
+# docks | docks | |
 You are at the London docks. There are hundreds of ships, and there are lights on the black water. You must find the Californian before midnight.
 There is a bridge in front of you. There are signs to the left and to the right.
 ~ Você está nas docas de Londres. Há centenas de navios e luzes na água preta. Você precisa encontrar o Californian antes da meia-noite.
@@ -374,7 +375,7 @@ On the box you read: 'VANE, for the Californian, India'.
 Na caixa você lê: "VANE, para o Californian, Índia".
 > docks | Take one note and go back | Levar uma nota e voltar
 
-# eastdock | docks | ship |
+# eastdock | eastdock | |
 This is the East India Dock. And there she is! You can read the name on the side of the big ship: CALIFORNIAN. There is a lot of smoke. The sailors are working fast.
 ~ Esta é a Doca das Índias Orientais. E lá está ele! Você lê o nome no lado do grande navio: CALIFORNIAN. Há muita fumaça. Os marinheiros trabalham depressa.
 > captain | Walk onto the ship and ask for the captain | Subir no navio e procurar o capitão | time>=3
@@ -416,7 +417,7 @@ In Gravesend you find a police boat.
 Em Gravesend, você encontra um barco da polícia.
 ? luck | raid | e_fogship | Go out onto the river with the police | Sair para o rio com a polícia
 
-# sneak | deck | sailor | _aboard
+# sneak | deck | sailor | _semrelogio
 You walk slowly behind the boxes. You can hear two sailors.
 'Dorn is down in the hold,' says one of them. 'He is afraid of something. He is always cleaning his knife.'
 ~ Você anda devagar atrás das caixas. Dá para ouvir dois marinheiros.
@@ -424,7 +425,7 @@ You walk slowly behind the boxes. You can hear two sailors.
 > hold | Go down into the hold | Descer ao porão
 > captain | Go and speak to the captain | Ir falar com o capitão
 
-# captain | deck | captain | _aboard
+# captain | deck | captain | _semrelogio
 The captain is a tall man with a grey beard. He is not happy to see you.
 'I am a detective,' you say. 'I must speak to a man called Jack.'
 'I have three Jacks,' says the captain. 'And I have no time. What do you want?'
@@ -497,6 +498,8 @@ His hand goes slowly to his pocket.
 A mão dele vai devagar para o bolso.
 q pocket | dornrun | What do you have in your pocket? | Pergunte o que ele tem no bolso.
 > pocket | 'Your coat needs a button, Mr Dorn' | "Falta um botão no seu casaco, senhor Dorn" | button
+> pocket | 'Mr Vane's book has your name in it, Mr Dorn' | "O seu nome está no livro do senhor Vane, senhor Dorn" | ledger
+> pocket | 'Rosy knows you, Jack Dorn' | "A Rosy conhece você, Jack Dorn" | names&!ledger
 > dornrun | Take his arm | Segurar o braço dele
 
 # accuse | deck | jacks |
@@ -536,7 +539,7 @@ The smoke is black and hot. You shout, and the sailors wake up and run. One, two
 ~ A fumaça é preta e quente. Você grita, e os marinheiros acordam e correm. Um, dois, três... doze! Então você vê Dorn. O braço dele está queimado, mas ele ainda tem a faca.
 ! dorndown | e_deck | | Jack Dorn, hurt | Jack Dorn, ferido | 7 | 6 | dorn
 
-# hold | hold | | _aboard
+# hold | hold | | _semrelogio
 You are in the hold of the ship. It is very dark. You can hear the water, and you can hear somebody breathing. He is near you.
 ~ Você está no porão do navio. Está muito escuro. Dá para ouvir a água, e dá para ouvir alguém respirando. Ele está perto de você.
 > holdlamp | Light your lamp | Acender a lanterna | lamp
@@ -554,7 +557,7 @@ You see him first! He is sitting on a box of false money, and his knife is on th
 ! dorndown | e_deck | | Jack Dorn, surprised | Jack Dorn, surpreso | 8 | 6 | dorn
 q dorndown | holdbad | Put your hands up! | Dê a ordem: mãos para cima!
 
-# dorndown | deck | dornrope | _dorn *knife
+# dorndown | deck | dornrope | *knife
 Dorn is on the floor with a rope around his hands. You have his knife. It is over... or is it?
 'I only work for money,' says Dorn. 'I am only the hand. You don't know the head!'
 ~ Dorn está no chão, com uma corda nas mãos. Você está com a faca dele. Acabou... ou não?
@@ -599,7 +602,7 @@ A sala está cheia. Annie também está lá, em uma cadeira, com Jack Reed e Ros
 > e_both | Tell the judge the story | Contar a história ao juiz
 > e_rosy | Ask Rosy to help you | Pedir ajuda à Rosy | _rosyfriend
 
-# raid | deck | police | _aboard
+# raid | deck | police | _semrelogio
 There are policemen everywhere on the ship. The sailors put their hands up.
 'We have him, Mr Pound!' shouts Inspector Freewell. He is holding a man with a gold earring. 'He was in a box of potatoes!'
 ~ Há policiais por todo o navio. Os marinheiros levantam as mãos.
@@ -607,7 +610,7 @@ There are policemen everywhere on the ship. The sailors put their hands up.
 > dorndown | Look in the man's pockets | Revistar os bolsos do homem
 > e_police | Shake the inspector's hand and go home | Apertar a mão do inspetor e ir para casa
 
-# hospital | hospital | annie2 | _aboard
+# hospital | hospital | annie2 | _semrelogio
 You sit next to Annie's bed. The Californian is on the sea now, and the killer is on it. In the morning, Annie opens her eyes.
 'His name is Jack Dorn,' she says. 'Is it too late?'
 ~ Você se senta ao lado da cama de Annie. O Californian já está no mar, e o assassino está nele. De manhã, Annie abre os olhos.
@@ -616,7 +619,7 @@ You sit next to Annie's bed. The Californian is on the sea now, and the killer i
 > e_india2 | Buy a ticket for the next ship to India | Comprar uma passagem no próximo navio para a Índia
 > e_free2 | Say sorry to Annie and go home | Pedir desculpas a Annie e ir para casa
 
-# sailed | docks | ship | _aboard _sea
+# sailed | docks | ship | _semrelogio _sea
 You hear the bells of London. It is midnight! Far away on the river, a big ship is going out to sea. You can read the name with difficulty: CALIFORNIAN.
 ~ Você ouve os sinos de Londres. É meia-noite! Ao longe, no rio, um grande navio está indo para o mar. Dá para ler o nome com dificuldade: CALIFORNIAN.
 > train | Take the last train to Gravesend | Pegar o último trem para Gravesend
