@@ -18,6 +18,7 @@ Quando o site do IFLEARN está acessível, Ajustes mostra a opção de usar as i
 | `aula.js` | exercícios tirados das frases de cada página, sessão sem repetição, caderno de revisão e microfone |
 | `motor.js` | regras: ficha, itens, perfis, clima, acampamento, combate (`prepara`, `rodada`) e preço da tradução (`custoPagina`, `traduzPalavra`) |
 | `telas.js`, `estilo.css`, `fontes.css` | tudo o que aparece na página |
+| `conta.js` | contas no aparelho (nome, avatar, progresso), exportar e importar por arquivo |
 | `arte.js`, `pixel.js` | desenhos e sua conversão em pixel art. `PALCO`, em `arte.js`, diz quem aparece em cada página, onde e com que expressão |
 | `som.js` | efeitos e ambiente, gerados por código |
 | `voz.js`, `indice-voz.js`, `voz/` | narração (se mudar um texto em inglês, a gravação daquela página fica antiga) |

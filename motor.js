@@ -71,7 +71,7 @@ intencao(L){const x=Math.random();let t=x<.32?'forte':x<.58?'aberto':'comum';if(
 rodada(e,L,bonus=0,acao='golpe'){const a=[D(),D()],b=[D(),D()],def=acao=='defesa',it=L.int,A=a[0]+a[1]+this.ataque(e,L)+bonus+(def?2:it=='aberto'?2:0),B=b[0]+b[1]+L.hab;let r='empate',dano=0;L.prox=0;L.rod++;
 if(def){if(A>=B){r='segura';L.prox=it=='forte'?2:1}else{r='apanha';dano=it=='forte'?2:1;e.ene-=dano}}
 else if(A>B){r='acerta';dano=it=='aberto'?3:2;L.en-=dano}else if(B>A){r='apanha';dano=it=='forte'?4:2;e.ene-=dano}
-this.intencao(L);return{a,b,A,B,r,dano,it,gesto:L.gesto}},
+const gesto=L.gesto;this.intencao(L);return{a,b,A,B,r,dano,it,gesto}},
 sorteLuta(e,f,r){const t=this.testa(e,'luck');if(r=='acerta')f.en+=t.ok?-2:1;else e.ene+=t.ok?1:-1;return t},
 /* ---- TRADUÇÃO ---- */
 ajeita(e){e.tp=e.tp||{};e.tw=e.tw||[];e.tc=e.tc||0;e.gs=e.gs||{s:0,e:0};e.pr=e.pr||{};return e},

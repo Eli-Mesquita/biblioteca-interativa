@@ -1,6 +1,6 @@
 /* ARTE — cenários e personagens desenhados em SVG por código; pixel.js os transforma em pixel art.
    CEN: cenário -> [descrição, paleta, desenho]   FIG: personagem ou objeto -> desenho */
-const {CEN,palco,PALCO,DUELO,TOM,PECA,POSE,MAO}=(()=>{let gid=0,defs="";
+const {retrato,CEN,palco,PALCO,DUELO,TOM,PECA,POSE,MAO}=(()=>{let gid=0,defs="";
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
 /* luz de desenho animado: um brilho, a cor e uma sombra puxada para o azul, com bordas duras */
 const esc=(c,t=.36)=>mix(c,'#1a1046',t),cla=(c,t=.3)=>mix(c,'#fff4c8',t);
@@ -431,5 +431,8 @@ if(sec&&sec.fim=='lose'&&!tom)tom='lose';
 sd=Math.abs([...l].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%99991)+1;const sv=(d,x)=>`<svg viewBox="0 0 800 450" preserveAspectRatio="none"><defs>${d}</defs>${x}</svg>`;
 defs='';let b=CEN[l][2]();b=sv(defs,b);if(CEN[l][1])b=viva(b);defs='';let f=monta(pc);f=f?sv(defs,f):'';
 const q=[...new Set(pc.split(';').map(t=>NOMES_P[t.trim().split(/[ +]/)[0]]).filter(Boolean))],ar=Object.keys(AR).find(k=>AR[k].split(' ').includes(l))||'';
-return{l,b,f,tom,luz:LUZ[l]||[],amb:AMB[l],ar,desc:CEN[l][0]+(q.length?'. Na cena: '+q.join(', ').replace(/, ([^,]*)$/,' e $1'):'')}}
-return{CEN,palco,PALCO,DUELO,TOM,PECA:n=>!!(PES[n]||BIC[n]||PC[n]||FIG[n]),POSE:n=>!!POSE[n],MAO:n=>!!MAO[n]}})();
+const P1=pc.split(';').map(t=>t.trim().split(/\s+/)),fx=(P1.find(t=>/^(chris|pound)/.test(t[0]))||P1.find(t=>PES[t[0].split('+')[0]]||BIC[t[0]])||P1[0]||[])[1];
+return{l,b,f,tom,foco:fx?fx/800:.5,luz:LUZ[l]||[],amb:AMB[l],ar,desc:CEN[l][0]+(q.length?'. Na cena: '+q.join(', ').replace(/, ([^,]*)$/,' e $1'):'')}}
+/* só a figura, para os avatares */
+const retrato=n=>{defs='';const f=monta(BIC[n]?`${n} 400 40 ${n=='passaro'?3.6:n=='urso'?1:1.05}`:`${n} 400 40 1.25 frente feliz`);return`<svg viewBox="0 0 800 450" preserveAspectRatio="none"><defs>${defs}</defs>${f}</svg>`};
+return{retrato,CEN,palco,PALCO,DUELO,TOM,PECA:n=>!!(PES[n]||BIC[n]||PC[n]||FIG[n]),POSE:n=>!!POSE[n],MAO:n=>!!MAO[n]}})();

@@ -38,5 +38,9 @@ const pinta=()=>{if(!c.isConnected)return clearInterval(relogio);if(document.hid
 if(p.y>H)p.y=0;if(p.y<0)p.y=H;if(p.x>W)p.x=0;if(p.x<0)p.x=W}x.globalAlpha=1};pinta();relogio=setInterval(pinta,90)}
 /* põe a cena em el; troca só quando o desenho está pronto. o = {duelo, item, vivo} */
 async function cena(el,chave,o={}){const v=el._v=(el._v||0)+1,p=palco(chave,o);el.setAttribute('role','img');el.setAttribute('aria-label',p.desc);let cs;try{cs=await quadros(chave+'|'+(o.duelo||'')+'|'+(o.item||''),p)}catch(e){if(el._v==v)el.innerHTML=p.b+(p.f?p.f.replace('<svg ','<svg style="position:absolute;inset:0" '):'');return}
-if(el._v!=v)return;el.replaceChildren(...cs.map((c,i)=>{const n=copia(c);n.className='px q'+'AB'[i];return n}));if(o.vivo)particulas(el,p.ar)}
-return{cena}})();
+if(el._v!=v)return;el.replaceChildren(...cs.map((c,i)=>{const n=copia(c);n.className='px q'+'AB'[i];return n}));if(o.foco){const q=Math.max(0,Math.min(1,(p.foco-.28)/.44));for(const c of el.children)c.style.objectPosition=q*100+'% 50%'}if(o.vivo)particulas(el,p.ar)}
+/* avatar: a cabeça da figura, recortada em 60 × 60 */
+const ros=new Map();
+async function rosto(el,n){if(!ros.has(n))ros.set(n,faz(retrato(n),1).then(c=>{const d=c.getContext('2d').getImageData(0,0,W,H).data;let x0=W,x1=0,y0=H;const op=(x,y)=>d[(y*W+x)*4+3]>215;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(op(x,y)&&y<y0)y0=y;for(let y=y0;y<Math.min(H,y0+46);y++)for(let x=0;x<W;x++)if(op(x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x)}const g=document.createElement('canvas');g.width=g.height=60;g.getContext('2d').drawImage(c,/lobo|amigo|coelho/.test(n)?x0-4:Math.round((x0+x1)/2)-30,y0-4,60,60,0,0,60,60);return g}));
+const g=await ros.get(n),c=document.createElement('canvas');c.width=c.height=60;c.getContext('2d').drawImage(g,0,0);el.replaceChildren(c)}
+return{cena,rosto}})();

@@ -61,6 +61,8 @@ monta(b,h,cam){const q={...b},V=this.vocab(h,cam);let e=q.e;if(q.pal){const o=th
 Sessao.usa(...[q.k,'f|'+q.F,q.alvo&&'a|'+q.alvo,'t|'+q.tipo].filter(x=>x&&!Sessao.ja(x)));return q},
 /* frase da história com a palavra do caderno: primeiro das páginas já lidas */
 frase(w){const r=new RegExp(`(?<![A-Za-z'])${w}(?![A-Za-z'])`),V=[],N=[];for(const h in HIST)for(const id in HIST[h].sec)for(const f of frases(HIST[h].sec[id].en.join(' ')))if(f.length<120&&r.test(f))(P.vistas?.[h]?.[id]?V:N).push(f);const L=V.length?V:N,z=L.filter(f=>!Sessao.ja('cf|'+f));return sorteia(z.length?z:L)},
+/* frase fixa para o glossário, das páginas lidas se houver */
+exemplo(w){const r=new RegExp(`(?<![A-Za-z'])${w}(?![A-Za-z'])`,'i');let N='';for(const h in HIST)for(const id in HIST[h].sec)for(const f of frases(HIST[h].sec[id].en.join(' ')))if(f.length<120&&r.test(f)){if(P.vistas?.[h]?.[id])return f;N=N||f}return N},
 limpa:t=>t.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/(^|\s)'+|'+(\s|$)/g,' ').trim().split(/\s+/).filter(Boolean),
 /* compara o que a pessoa escreveu ou disse com a frase certa: devolve cada palavra certa marcada como acertada ou não */
 compara(certa,dita){const a=this.limpa(igual(certa)),b=this.limpa(igual(dita)),n=a.length,m=b.length,T=[...Array(n+1)].map(()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=a[i]==b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);const r=[];let i=0,j=0;while(i<n){if(j<m&&a[i]==b[j]){r.push([a[i],1]);i++;j++}else if(j<m&&T[i][j+1]>=T[i+1][j])j++;else{r.push([a[i],0]);i++}}const ok=T[0][0];return{r,nota:n?ok/Math.max(n,m):0}},
@@ -70,7 +72,8 @@ pecas(f,intr=0){const w=f.split(' ');const x=embaralha(['is','do','a','to','he',
 /* CADERNO — palavras guardadas, com revisão espaçada em 5 caixas (0, 1, 3, 7, 16 dias) */
 const PRAZO=[0,1,3,7,16];
 const Cad={get c(){return P.cad},hoje:()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),
-poe(w,de){if(!PAL[w]||P.cad[w])return false;P.cad[w]={cx:0,em:this.hoje(),de};salvaP();return true},tira(w){delete P.cad[w];salvaP()},
+/* f = a frase da história em que a palavra apareceu; q = quando entrou */
+poe(w,de,f){if(!PAL[w]||P.cad[w])return false;P.cad[w]={cx:0,em:this.hoje(),de,q:Date.now(),...(f?{f}:{})};salvaP();return true},tira(w){delete P.cad[w];salvaP()},
 devidas(pool){return Object.keys(P.cad).filter(w=>PAL[w]&&P.cad[w].em<=this.hoje()&&(!pool||pool.includes(w)))},
 nota(w,ok){const c=P.cad[w];if(!c){if(!ok&&w&&PAL[w]&&!PAL[w].g)this.poe(w,'erro');return}c.cx=ok?Math.min(4,c.cx+1):0;c.em=this.hoje()+PRAZO[c.cx];salvaP()}};
 /* FALA — reconhecimento de voz do navegador, quando existe; para() desliga o microfone */
