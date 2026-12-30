@@ -1,0 +1,14 @@
+/* VOZ — gravações em inglês na pasta voz/. VOZI[id]=[arquivo, início, tamanho, [segundo em que cada frase começa]] (indice-voz.js) */
+const Voz={a:null,n:0,vel:1,est:'parada',muda(){},frase(){},erro(){},pac:new Map(),
+_e(e){this.est=e;this.muda(e);if(Som.m)Som.m.gain.setTargetAtTime(e=='falando'?Som.vol*.25:Som.vol,Som.ctx.currentTime,.15)},
+cala(){this.n++;if(this.a){this.a.pause();this.a.ontimeupdate=null}try{speechSynthesis.cancel()}catch(e){}this.solta?.();this.solta=null;if(this.est!='parada')this._e('parada')},
+ritmo(v){this.vel=v;if(this.a)this.a.playbackRate=v},
+async url(k){if(!this.pac.has(k)){if(this.pac.size>6)this.pac.delete(this.pac.keys().next().value);const p=fetch('voz/'+k+'.mp3').then(r=>{if(!r.ok)throw new Error('arquivo');return r.arrayBuffer()});p.catch(()=>this.pac.delete(k));this.pac.set(k,p)}return this.pac.get(k)},
+/* toca um trecho; q = número da frase (opcional). Resolve true quando chega ao fim. */
+async toca(id,{q=-1,texto=''}={}){this.cala();const n=++this.n;this._e('carregando');if(!this.a){this.a=new Audio();this.a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';this.a.play().catch(()=>{})}
+const v=VOZI[id];let ok=false;try{if(!v)throw new Error('sem gravação');const[k,o,z,t]=v,disco=location.protocol=='file:';let src='voz/'+k+'.mp3',base=o/4000,u;if(!disco){const b=await this.url(k);if(n!=this.n)return false;u=src=URL.createObjectURL(new Blob([b.slice(o,o+z)],{type:'audio/mpeg'}));base=0}
+const de=base+(q>=0?t[q]:0),ate=q>=0&&t[q+1]?base+t[q+1]-.12:base+z/4000-.03;ok=await this.arq(src,de,ate,disco||q>=0,n,s=>{let i=0;while(t&&t[i+1]!=null&&s-base>=t[i+1]-.05)i++;this.frase(q>=0?q:i)});if(u)URL.revokeObjectURL(u)}
+catch(e){if(n!=this.n)return false;if(e.name=='NotAllowedError'){this._e('parada');this.erro('Toque de novo para ouvir.');return false}ok=await this.aparelho(texto,n)}
+if(n==this.n){this._e('parada');this.frase(-1)}return ok},
+arq(src,de,ate,corta,n,anda){const a=this.a;return new Promise((ok,no)=>{this.solta=()=>ok(false);a.onended=()=>ok(true);a.onerror=()=>no(new Error('arquivo'));a.onplaying=()=>{if(n==this.n)this._e('falando')};a.ontimeupdate=()=>{if(n!=this.n)return;anda(a.currentTime);if(corta&&a.currentTime>=ate){a.pause();ok(true)}};a.onloadedmetadata=()=>{if(de)a.currentTime=de};a.src=src;a.defaultPlaybackRate=a.playbackRate=this.vel;a.play().catch(e=>{if(n==this.n&&e.name!='AbortError')no(e)})})},
+aparelho(t,n){return new Promise(ok=>{const y=window.speechSynthesis;if(!y||!t){this.erro('A gravação não abriu. Confira a internet e tente de novo.');return ok(false)}const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=this.vel*.9;const g=setTimeout(()=>{y.cancel();this.erro('A gravação não abriu. Confira a internet e tente de novo.');ok(false)},4000);u.onstart=()=>{clearTimeout(g);if(n==this.n)this._e('falando')};u.onend=()=>ok(true);u.onerror=()=>{clearTimeout(g);ok(false)};this.solta=()=>ok(false);y.speak(u)})}};

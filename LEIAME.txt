@@ -1,0 +1,20 @@
+BIBLIOTECA INTERATIVA — Mystery in London e Survive!
+
+COMO ABRIR
+No computador: extraia a pasta inteira e abra index.html.
+Na internet (GitHub Pages): envie todos os arquivos para um repositório e ligue Settings > Pages.
+Nesta versão, Ajustes mostra a opção de usar as ilustrações originais, carregadas direto do site IFLEARN.
+
+ONDE MUDAR
+historia-londres.js e historia-survive.js   textos, escolhas, testes, combates e finais
+dicionario.js   traduções palavra por palavra
+aula.js         banco de gramática e geração de exercícios
+motor.js        regras: ficha, itens, perfis, clima, acampamento
+arte.js         cenários e personagens
+voz/ e indice-voz.js   gravações (se mudar um texto em inglês, a gravação daquela página fica antiga)
+
+FONTES
+Textos novos em inglês, a partir das premissas de Mystery in London e Survive!, de Helen Brooke (Oxford Bookworms, Oxford University Press), como aparecem no IFLEARN (Elielson Mesquita, IFCE/ProfEPT): https://eli-mesquita.github.io/IFLEARN/
+Nenhuma imagem, áudio ou texto do original está neste pacote. Antes de abrir ao público, peça autorização aos titulares.
+Narração sintética: Piper, vozes "cori" e "ljspeech", treinadas com gravações em domínio público.
+Fontes: Jersey 10 e Atkinson Hyperlegible (Google Fonts).
